@@ -8,7 +8,12 @@ const isWin = process.platform === 'win32';
 
 describe('platform/process (Windows)', () => {
   it.runIf(isWin)('runs a .cmd shim located in a path with spaces, passing tricky arguments verbatim', async () => {
-    const shim = join(FIXTURES, 'fake-claude.cmd');
+    // A folder with spaces of its own, so the test does not depend on where the repository is checked out.
+    const { copyFileSync, mkdtempSync } = await import('node:fs');
+    const { tmpdir } = await import('node:os');
+    const dir = mkdtempSync(join(tmpdir(), 'path with spaces '));
+    for (const f of ['fake-claude.cmd', 'fake-claude.mjs']) copyFileSync(join(FIXTURES, f), join(dir, f));
+    const shim = join(dir, 'fake-claude.cmd');
     expect(shim).toContain(' ');
     const res = await runCommand(shim, ['--version'], { timeoutMs: 20_000 });
     expect(res.code).toBe(0);
