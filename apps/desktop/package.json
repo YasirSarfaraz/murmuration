@@ -1,0 +1,50 @@
+{
+  "name": "@alien/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Murmuration desktop application (Electron)",
+  "license": "Apache-2.0",
+  "author": "Murmuration contributors",
+  "main": "./out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "package:win": "electron-vite build && node ../../scripts/package-win.mjs"
+  },
+  "dependencies": {
+    "@napi-rs/keyring": "^2.1.2",
+    "node-pty": "^1.1.0"
+  },
+  "devDependencies": {
+    "@alien/engine": "0.1.0",
+    "@alien/shared": "0.1.0",
+    "@fontsource-variable/inter": "^5.2.0",
+    "@fontsource-variable/jetbrains-mono": "^5.2.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@tanstack/react-virtual": "^3.14.32",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/xterm": "^6.0.0",
+    "@xyflow/react": "^13.0.3",
+    "clsx": "^2.1.1",
+    "electron": "45.6.1",
+    "electron-builder": "^26.18.0",
+    "electron-vite": "^6.0.0",
+    "highlight.js": "^11.11.1",
+    "lucide-react": "^1.89.0",
+    "radix-ui": "^1.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "react-resizable-panels": "^4.27.2",
+    "rehype-highlight": "^7.0.2",
+    "remark-gfm": "^4.0.1",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.2",
+    "zustand": "^5.1.0"
+  },
+  "productName": "Murmuration"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "@alien/engine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Murmuration orchestration engine: provider adapters, communication engine, persistence, git, permissions, tools and MCP server",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@agentclientprotocol/sdk": "^2.13.0",
+    "@alien/shared": "0.1.0",
+    "@modelcontextprotocol/client": "^2.4.0",
+    "@modelcontextprotocol/node": "^2.1.2",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "@napi-rs/keyring": "^2.1.2",
+    "cross-spawn": "^7.0.6",
+    "node-pty": "^1.1.0",
+    "ws": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/cross-spawn": "^6.0.6",
+    "@types/ws": "^8.18.1"
+  }
+}

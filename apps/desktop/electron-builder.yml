@@ -1,0 +1,44 @@
+# Windows packaging for Murmuration (electron-builder 26). Run: npm run package:win (from the repository root).
+appId: app.murmuration.desktop
+productName: Murmuration
+copyright: Copyright © 2026 Murmuration contributors
+directories:
+  buildResources: build
+  output: ../../release/${version}
+files:
+  - out/**/*
+  - package.json
+  - '!**/*.map'
+# Native modules must live outside app.asar: node-pty loads pty.node and spawns OpenConsole.exe (ConPTY);
+# the keyring binding is a .node file.
+asarUnpack:
+  - '**/node_modules/node-pty/**'
+  - '**/node_modules/@napi-rs/keyring*/**'
+# Both native dependencies ship prebuilt N-API binaries for win32-x64; nothing needs compiling.
+npmRebuild: false
+nodeGypRebuild: false
+electronLanguages:
+  - en-US
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+  icon: build/icon.png
+  executableName: Murmuration
+  # Unsigned build: Windows SmartScreen will warn on first run (see docs/INSTALL.md).
+  signAndEditExecutable: true
+nsis:
+  artifactName: Murmuration-Setup-${version}-${arch}.${ext}
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Murmuration
+  uninstallDisplayName: Murmuration
+  # User data (sessions, settings, logs) is kept on uninstall unless the user deletes %APPDATA%\Murmuration.
+  deleteAppDataOnUninstall: false
+portable:
+  artifactName: Murmuration-${version}-portable-${arch}.${ext}

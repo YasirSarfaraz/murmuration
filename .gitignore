@@ -1,0 +1,33 @@
+# Research clones and generated protocol dumps (read-only reference material, never shipped)
+.research/
+
+# Dependencies and build output
+node_modules/
+out/
+dist/
+release/
+*.tsbuildinfo
+coverage/
+.vite/
+
+# Test artifacts
+test-results/
+playwright-report/
+tests/e2e/.artifacts/
+packages/engine/test/.tmp/
+
+# Logs and local data
+*.log
+.alien-dev/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Secrets must never be committed
+.env
+.env.*
+!.env.example

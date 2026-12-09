@@ -1,0 +1,33 @@
+name: Agent compatibility report
+description: Report how an agent CLI (Gemini CLI, OpenCode, a custom ACP agent, a new CLI version) works with Murmuration.
+labels: ["provider", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: Verification reports are how agents move from "unverified" to "verified". Thank you!
+  - type: input
+    id: agent
+    attributes:
+      label: Agent and version
+      placeholder: "OpenCode 1.2.3 (opencode --version)"
+    validations:
+      required: true
+  - type: checkboxes
+    id: works
+    attributes:
+      label: What did you try?
+      options:
+        - label: Detection and sign-in status on the Agents page
+        - label: Test connection (ACP handshake)
+        - label: As the lead agent, consulting another agent (ask_agent)
+        - label: As a helper or reviewer for another agent
+        - label: A second account (Agents → Add account)
+        - label: Images
+        - label: The live test suite (npm run test:live)
+  - type: textarea
+    id: result
+    attributes:
+      label: Results
+      description: What worked, what did not, and any error text (remove secrets).
+    validations:
+      required: true

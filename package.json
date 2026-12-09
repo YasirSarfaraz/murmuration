@@ -1,0 +1,41 @@
+{
+  "name": "murmuration",
+  "description": "Murmuration — a local-first, multi-provider AI agent workstation for Windows",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "npm --workspace @alien/desktop run dev",
+    "build": "npm --workspace @alien/desktop run build",
+    "typecheck": "tsc -p packages/shared && tsc -p packages/engine && tsc -p apps/desktop",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:live": "cross-env ALIEN_LIVE_TESTS=1 vitest run --project live",
+    "test:e2e": "npm --workspace @alien/desktop run build && playwright test -c tests/e2e/playwright.config.ts",
+    "package:win": "npm --workspace @alien/desktop run package:win",
+    "package:win:arm64": "npm --workspace @alien/desktop run package:win -- --arch arm64"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^24.0.0",
+    "cross-env": "^10.0.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YasirSarfaraz/murmuration.git"
+  },
+  "homepage": "https://github.com/YasirSarfaraz/murmuration#readme",
+  "bugs": {
+    "url": "https://github.com/YasirSarfaraz/murmuration/issues"
+  }
+}
