@@ -11,15 +11,15 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@agentclientprotocol/sdk": "^2.13.0",
+    "@agentclientprotocol/sdk": "^2.15.0",
     "@alien/shared": "0.1.0",
-    "@modelcontextprotocol/client": "^2.4.0",
-    "@modelcontextprotocol/node": "^2.1.2",
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@modelcontextprotocol/node": "^2.1.3",
     "@modelcontextprotocol/server": "^2.4.0",
-    "@napi-rs/keyring": "^2.1.2",
+    "@napi-rs/keyring": "^2.1.3",
     "cross-spawn": "^7.0.6",
     "node-pty": "^1.1.0",
-    "ws": "^8.23.1",
+    "ws": "^8.23.4",
     "zod": "^4.6.7"
   },
   "devDependencies": {
